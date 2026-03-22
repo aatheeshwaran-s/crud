@@ -1,12 +1,19 @@
 const dotenv = require('dotenv');
-const connectDB = require('./src/config/db');
-const app = require('./src/app');
+const express = require('express');
+const cors = require('cors');
+const connectDB = require('./config/db');
 
 // Load env vars
 dotenv.config();
 
 // Connect to DB
 connectDB();
+
+const app = express();
+
+app.use(express.json());
+app.use(cors());
+app.use('/api/auth', require('./routes/authRoutes'));
 
 const PORT = process.env.PORT || 5000;
 
